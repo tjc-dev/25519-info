@@ -1,0 +1,85 @@
+{{ define "bodyClass" }}page-sub page-article{{ end }}
+{{ define "mainClass" }}container-wide{{ end }}
+
+{{ define "main" }}
+{{- $chNum := .Params.chapter | default 1 -}}
+{{- $chapters := .Site.Data.chapters -}}
+
+<nav class="back" aria-label="Breadcrumb">
+  <a href="{{ "/" | relURL }}">{{ .Site.Params.siteHandle }}</a>
+  <span class="sep">/</span>
+  <span>chapter {{ printf "%02d" $chNum }}</span>
+  <span class="back-right">
+    <a href="{{ "guide/" | relURL }}">field guide</a>
+  </span>
+</nav>
+
+<header class="article-head" data-chapter="{{ $chNum }}">
+  <div class="sigil-chapter-wrap" aria-hidden="true">
+    {{ partial "chapter-sigil.html" $chNum }}
+  </div>
+
+  <div class="article-kicker">
+    {{ partial "badge.html" $chNum }}
+    <span>chapter {{ printf "%02d" $chNum }}</span>
+    <span class="sep">&middot;</span>
+    <span class="status-solved">{{ .Params.status | default "solved" }}</span>
+  </div>
+
+  <h1 class="article-title">{{ .Title }}</h1>
+
+  {{- with .Params.subtitle -}}
+  <p class="word article-sub">{{ . }}</p>
+  {{- end -}}
+
+  <dl class="arena-facts">
+    {{- with .Params.door -}}
+    <div class="fact"><dt>door</dt><dd><code>{{ . }}</code></dd></div>
+    {{- end -}}
+    {{- with .Params.acts -}}
+    <div class="fact"><dt>stages</dt><dd>{{ . }}</dd></div>
+    {{- end -}}
+    <div class="fact"><dt>reading time</dt><dd><code>{{ .ReadingTime }} min</code> &middot; <code>{{ .WordCount }} words</code></dd></div>
+  </dl>
+</header>
+
+{{- if .TableOfContents -}}
+<details class="toc-panel">
+  <summary>contents</summary>
+  <div class="toc-body">
+    {{ .TableOfContents }}
+  </div>
+</details>
+{{- end -}}
+
+<article class="prose">
+  {{ .Content }}
+</article>
+
+<nav class="chapter-pager" aria-label="Chapter navigation">
+  {{- $prevNum := sub $chNum 1 -}}
+  {{- $nextNum := add $chNum 1 -}}
+  {{- $prevPage := cond (ge $prevNum 1) (.Site.GetPage (printf "/chapters/%02d" $prevNum)) nil -}}
+  {{- $nextPage := cond (le $nextNum 8) (.Site.GetPage (printf "/chapters/%02d" $nextNum)) nil -}}
+
+  <div class="pager-slot pager-prev">
+    {{- if $prevPage -}}
+    <span class="pager-label">previous</span>
+    <a href="{{ $prevPage.RelPermalink }}">← chapter {{ printf "%02d" $prevNum }}</a>
+    {{- else -}}
+    <span class="pager-label">before chapter 01</span>
+    <a href="{{ "guide/" | relURL }}">← field guide</a>
+    {{- end -}}
+  </div>
+
+  <div class="pager-slot pager-next">
+    {{- if $nextPage -}}
+    <span class="pager-label">next</span>
+    <a href="{{ $nextPage.RelPermalink }}">chapter {{ printf "%02d" $nextNum }} →</a>
+    {{- else -}}
+    <span class="pager-label">next</span>
+    <span class="pager-sealed">chapter {{ printf "%02d" $nextNum }} · sealed</span>
+    {{- end -}}
+  </div>
+</nav>
+{{ end }}

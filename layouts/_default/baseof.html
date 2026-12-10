@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} / {{ .Site.Params.siteHandle }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Params.subtitle }}{{ . }}{{ else }}{{ .Site.Params.subtitle }}{{ end }}{{ end }}">
+<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+{{- partial "math.html" . -}}
+<script src="{{ "js/site.js" | relURL }}" defer></script>
+</head>
+<body class="{{ block "bodyClass" . }}page-default{{ end }}"{{ with .Params.chapter }} data-chapter="{{ . }}"{{ end }}>
+<canvas id="crt" aria-hidden="true"></canvas>
+<main class="{{ block "mainClass" . }}container-wide{{ end }}">
+  {{ block "main" . }}{{ end }}
+</main>
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Diagram preview">
+  <button type="button" class="lightbox-close" aria-label="Close diagram">esc &times;</button>
+  <figure class="lightbox-frame">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+</div>
+</body>
+</html>

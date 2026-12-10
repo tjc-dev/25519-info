@@ -1,0 +1,89 @@
+{{ define "bodyClass" }}page-home{{ end }}
+{{ define "mainClass" }}container-medium{{ end }}
+
+{{ define "main" }}
+{{- $chapters := .Site.Data.chapters -}}
+{{- $solvedCount := 0 -}}
+{{- range $chapters -}}
+  {{- if eq .status "solved" -}}
+    {{- $solvedCount = add $solvedCount 1 -}}
+  {{- end -}}
+{{- end -}}
+
+<header class="home-head">
+  <div class="sigil" id="sigil" aria-hidden="true">
+    <span data-dots="1" data-phase="43"></span>
+    <span data-dots="4" data-phase="340"></span>
+    <span data-dots="8" data-phase="157"></span>
+    <span data-dots="2" data-phase="348"></span>
+  </div>
+
+  <div class="home-intro">
+    {{- $words := slice "Zero" "One" "Two" "Three" "Four" "Five" "Six" "Seven" "All eight" -}}
+    {{- $countWord := index $words $solvedCount | default (printf "%d" $solvedCount) -}}
+    <p class="word">Eight seals in the lattice.<br>{{ if eq $solvedCount 1 }}One door has yielded.{{ else }}{{ $countWord }} doors have yielded.{{ end }}</p>
+
+    <nav class="route" aria-label="Primary">
+      <a href="{{ "guide/" | relURL }}">field guide</a>
+      <a href="https://25519.ai/" target="_blank" rel="noopener">25519.ai ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="archive-section" aria-label="The Eight Seals">
+  <div class="section-head">
+    <span class="section-label">the eight seals</span>
+    <span class="section-meta">{{ $solvedCount }} of {{ len $chapters }} broken</span>
+  </div>
+
+  <div class="progress-track" aria-hidden="true">
+    {{- range $chapters -}}
+    <span class="progress-cell is-{{ .status }}" data-chapter="{{ .number }}"></span>
+    {{- end -}}
+  </div>
+
+  <ol class="chapter-ledger">
+    {{- range $chapters -}}
+      {{- $page := $.Site.GetPage (printf "/chapters/%s" .slug) -}}
+      {{- $isLive := and (eq .status "solved") $page -}}
+      <li class="chapter-row is-{{ .status }}" data-chapter="{{ .number }}">
+        {{- if $isLive -}}
+        <a class="chapter-row-link" href="{{ $page.RelPermalink }}">
+          <span class="chapter-id">
+            {{ partial "badge.html" .number }}
+            <span class="chapter-num">chapter {{ .slug }}</span>
+            <span class="chapter-name">{{ .title }}</span>
+          </span>
+          <span class="chapter-right">
+            <code class="chapter-door">{{ .door }}</code>
+            <span class="chapter-status status-solved">solved</span>
+          </span>
+        </a>
+        <p class="chapter-acts">{{ .acts }}</p>
+        {{- else -}}
+        <div class="chapter-row-locked">
+          <span class="chapter-id">
+            {{ partial "badge.html" .number }}
+            <span class="chapter-num">chapter {{ .slug }}</span>
+            <span class="chapter-name">{{ .title }}</span>
+          </span>
+          <span class="chapter-right">
+            <code class="chapter-door">{{ .door }}</code>
+            <span class="chapter-status status-{{ .status }}">
+              {{- if eq .status "in_progress" -}}active{{- else -}}sealed{{- end -}}
+            </span>
+          </span>
+        </div>
+        {{- if ne .acts "Unopened" -}}
+        <p class="chapter-acts is-muted">{{ .acts }}</p>
+        {{- end -}}
+        {{- end -}}
+      </li>
+    {{- end -}}
+  </ol>
+</section>
+
+<footer class="site-foot">
+  <p>Unofficial field notes for <code>25519.ai</code> &middot; <a href="{{ "guide/" | relURL }}">new here? start with the field guide</a></p>
+</footer>
+{{ end }}

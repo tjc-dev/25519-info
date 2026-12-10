@@ -1,0 +1,103 @@
+# Master registry of all 8 ZAILGO chapters.
+# To publish a newly solved chapter:
+#   1. Create content/chapters/04/index.md (e.g., `hugo new chapters/04/index.md`)
+#   2. Put its diagrams in content/chapters/04/images/
+#   3. Set `status: solved` (and fill in `door`, `summary`, `topics`) below.
+
+- number: 1
+  slug: "01"
+  roman: "I"
+  badgeClass: "i"
+  title: "Edward"
+  door: "ssh 25519.ai"
+  status: "solved"
+  acts: "Intake I–II · Vault · Optics · Witness · Gates · Finale"
+  topics:
+    - "Ed25519 nonce reuse"
+    - "Winternitz hash chains"
+    - "Visual XOR"
+    - "Merkle bisection"
+    - "Defective Schnorr gate"
+    - "6-point Shamir curve"
+
+- number: 2
+  slug: "02"
+  roman: "II"
+  badgeClass: "ii"
+  title: "Shamir"
+  door: "ssh -tt shamir@25519.ai"
+  status: "solved"
+  acts: "Ratchet · Ledger · Oracle · Custodians · Envelope · Finale"
+  topics:
+    - "HMAC STEP ratchet"
+    - "Tampered ledger"
+    - "±16 Hadamard oracle"
+    - "HKDF + AES-256-GCM"
+    - "Lying custodian"
+    - "Envelope canonicalization"
+
+- number: 3
+  slug: "03"
+  roman: "III"
+  badgeClass: "iii"
+  title: "Alice"
+  door: "ssh -tt alice@25519.ai"
+  status: "solved"
+  acts: "Hash · Circuit · Beacon · Tower · Finale · 140D Arena"
+  topics:
+    - "18-round SHA-256 collision"
+    - "Reversible Toffoli adder"
+    - "Fermat VDF + commit packing"
+    - "GF(2^128) → GF(2^162) folding"
+    - "Wesolowski VDF + 40D CVP"
+
+- number: 4
+  slug: "04"
+  roman: "IV"
+  badgeClass: "iv"
+  title: "Bob"
+  door: "ssh -tt bob@25519.ai"
+  status: "in_progress"
+  acts: "Layer-0 · Strata I–IV · Topdoor"
+  topics:
+    - "Field notes pending completion"
+
+- number: 5
+  slug: "05"
+  roman: "V"
+  badgeClass: "v"
+  title: "Sealed"
+  door: "—"
+  status: "sealed"
+  acts: "Unopened"
+  topics: []
+
+- number: 6
+  slug: "06"
+  roman: "VI"
+  badgeClass: "vi"
+  title: "Sealed"
+  door: "—"
+  status: "sealed"
+  acts: "Unopened"
+  topics: []
+
+- number: 7
+  slug: "07"
+  roman: "VII"
+  badgeClass: "vii"
+  title: "Sealed"
+  door: "—"
+  status: "sealed"
+  acts: "Unopened"
+  topics: []
+
+- number: 8
+  slug: "08"
+  roman: "VIII"
+  badgeClass: "viii"
+  title: "Sealed"
+  door: "—"
+  status: "sealed"
+  acts: "Unopened"
+  topics: []

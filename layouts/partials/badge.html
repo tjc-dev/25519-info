@@ -1,0 +1,19 @@
+{{- /* Crisp Roman numeral badges matching 25519.ai's leaderboard SVGs (1px stroke, height 11px) */ -}}
+{{- $n := . -}}
+{{- if eq $n 1 -}}
+<svg class="badge i" viewBox="0 0 9 11" width="9" height="11" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Chapter 1" focusable="false"><title>Chapter I</title><path d="M2 1.5h5M2 9.5h5M4.5 1.5v8"/></svg>
+{{- else if eq $n 2 -}}
+<svg class="badge ii" viewBox="0 0 11 11" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Chapter 2" focusable="false"><title>Chapter II</title><path d="M2 1.5h7M2 9.5h7M3.5 1.5v8M7.5 1.5v8"/></svg>
+{{- else if eq $n 3 -}}
+<svg class="badge iii" viewBox="0 0 13 11" width="13" height="11" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Chapter 3" focusable="false"><title>Chapter III</title><path d="M1.5 1.5h10M1.5 9.5h10M3 1.5v8M6.5 1.5v8M10 1.5v8"/></svg>
+{{- else if eq $n 4 -}}
+<svg class="badge iv" viewBox="0 0 15 11" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Chapter 4" focusable="false"><title>Chapter IV</title><path d="M1.5 1.5h4M1.5 9.5h4M3.5 1.5v8M7 1.5l3.25 8 3.25-8"/></svg>
+{{- else if eq $n 5 -}}
+<svg class="badge v" viewBox="0 0 11 11" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Chapter 5" focusable="false"><title>Chapter V</title><path d="M2 1.5l3.5 8 3.5-8"/></svg>
+{{- else if eq $n 6 -}}
+<svg class="badge vi" viewBox="0 0 15 11" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Chapter 6" focusable="false"><title>Chapter VI</title><path d="M1.5 1.5l3.25 8 3.25-8M9.5 1.5h4M9.5 9.5h4M11.5 1.5v8"/></svg>
+{{- else if eq $n 7 -}}
+<svg class="badge vii" viewBox="0 0 18 11" width="18" height="11" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Chapter 7" focusable="false"><title>Chapter VII</title><path d="M1.5 1.5l3 8 3-8M9.5 1.5h7M9.5 9.5h7M11 1.5v8M15 1.5v8"/></svg>
+{{- else if eq $n 8 -}}
+<svg class="badge viii" viewBox="0 0 21 11" width="21" height="11" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Chapter 8" focusable="false"><title>Chapter VIII</title><path d="M1.5 1.5l3 8 3-8M9 1.5h10.5M9 9.5h10.5M10.75 1.5v8M14.25 1.5v8M17.75 1.5v8"/></svg>
+{{- end -}}

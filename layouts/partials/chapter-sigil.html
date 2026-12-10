@@ -1,0 +1,49 @@
+{{- /*
+  Chapter sigil: renders N concentric orbital rings matching 25519.ai's geometry.
+  Rings 1-4 use 25519.ai's exact dot counts (1, 4, 8, 2) and phase angles (43, 340, 157, 348).
+  Rings 5-8 extend the same pattern cleanly for future chapters.
+*/ -}}
+{{- $n := . | default 1 -}}
+{{- $ringSpecs := slice
+  (dict "r" 22 "dots" 1 "phase" 43  "color" "var(--ch1-badge)")
+  (dict "r" 34 "dots" 4 "phase" 340 "color" "var(--ch2-badge)")
+  (dict "r" 46 "dots" 8 "phase" 157 "color" "var(--ch3-badge)")
+  (dict "r" 58 "dots" 2 "phase" 348 "color" "var(--ch4-badge)")
+  (dict "r" 70 "dots" 3 "phase" 25  "color" "var(--ch5-badge)")
+  (dict "r" 82 "dots" 6 "phase" 110 "color" "var(--ch6-badge)")
+  (dict "r" 94 "dots" 5 "phase" 205 "color" "var(--ch7-badge)")
+  (dict "r" 106 "dots" 4 "phase" 75 "color" "var(--ch8-badge)")
+-}}
+{{- $outerSpec := index $ringSpecs (sub $n 1) -}}
+{{- $outerR := $outerSpec.r -}}
+{{- $pad := 10 -}}
+{{- $half := add $outerR $pad -}}
+{{- $vb := mul $half 2 -}}
+{{- $displaySize := cond (gt $vb 136) 136 $vb -}}
+<svg class="chapter-sigil" width="{{ $displaySize }}" height="{{ $displaySize }}" viewBox="0 0 {{ $vb }} {{ $vb }}" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="sigil-glow-{{ $n }}" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  {{- range $idx := seq 0 (sub $n 1) -}}
+    {{- $spec := index $ringSpecs $idx -}}
+    {{- $r := float $spec.r -}}
+    {{- $dots := int $spec.dots -}}
+    {{- $phase := float $spec.phase -}}
+    {{- $color := $spec.color -}}
+    {{- $isOuter := eq $idx (sub $n 1) -}}
+    <circle cx="{{ $half }}" cy="{{ $half }}" r="{{ $r }}" stroke="{{ if $isOuter }}var(--ash){{ else }}var(--smoke){{ end }}" stroke-width="1" opacity="{{ if $isOuter }}0.85{{ else }}0.65{{ end }}"/>
+    {{- range $k := seq 0 (sub $dots 1) -}}
+      {{- $deg := add $phase (div (mul 360.0 (float $k)) (float $dots)) -}}
+      {{- $rad := div (mul $deg 3.141592653589793) 180.0 -}}
+      {{- $cx := add (float $half) (mul $r (math.Sin $rad)) -}}
+      {{- $cy := sub (float $half) (mul $r (math.Cos $rad)) -}}
+      <circle cx="{{ printf "%.2f" $cx }}" cy="{{ printf "%.2f" $cy }}" r="2.5" fill="{{ $color }}" filter="url(#sigil-glow-{{ $n }})"/>
+    {{- end -}}
+  {{- end -}}
+</svg>

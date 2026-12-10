@@ -1,0 +1,14 @@
+{{- $dest := .Destination -}}
+{{- $img := .Page.Resources.GetMatch $dest -}}
+{{- $src := $dest -}}
+{{- if $img -}}
+  {{- $src = $img.RelPermalink -}}
+{{- end -}}
+<figure class="diagram">
+  <a href="{{ $src }}" class="diagram-link" data-lightbox data-caption="{{ .Text }}">
+    <img src="{{ $src }}" alt="{{ .Text }}" loading="lazy" decoding="async"{{ with $img }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}>
+  </a>
+  {{- with .Text -}}
+  <figcaption>{{ . }}</figcaption>
+  {{- end -}}
+</figure>

@@ -1,0 +1,42 @@
+{{ define "bodyClass" }}page-sub page-article{{ end }}
+{{ define "mainClass" }}container-wide{{ end }}
+
+{{ define "main" }}
+<nav class="back" aria-label="Breadcrumb">
+  <a href="{{ "/" | relURL }}">{{ .Site.Params.siteHandle }}</a>
+  <span class="sep">/</span>
+  <span>{{ .Title | lower }}</span>
+</nav>
+
+<header class="article-head">
+  <div class="sigil-mini" aria-hidden="true"></div>
+  <h1 class="article-title">{{ .Title }}</h1>
+  {{- with .Params.subtitle -}}
+  <p class="word article-sub">{{ . }}</p>
+  {{- end -}}
+</header>
+
+{{- if .TableOfContents -}}
+<details class="toc-panel">
+  <summary>contents</summary>
+  <div class="toc-body">
+    {{ .TableOfContents }}
+  </div>
+</details>
+{{- end -}}
+
+<article class="prose">
+  {{ .Content }}
+</article>
+
+<nav class="chapter-pager" aria-label="Next steps">
+  <div class="pager-slot pager-prev">
+    <span class="pager-label">index</span>
+    <a href="{{ "/" | relURL }}">← edward-04</a>
+  </div>
+  <div class="pager-slot pager-next">
+    <span class="pager-label">first door</span>
+    <a href="{{ "chapters/01/" | relURL }}">chapter 01 · edward →</a>
+  </div>
+</nav>
+{{ end }}

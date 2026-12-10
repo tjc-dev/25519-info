@@ -1,0 +1,42 @@
+baseURL = "https://25519.info/"
+languageCode = "en-us"
+title = "edward-04 // field notes"
+enableRobotsTXT = true
+enableGitInfo = false
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  siteHandle = "edward-04"
+  subtitle = "Eight held the seal. Three doors are open. Field guides for the ZAILGO cryptography challenge at 25519.ai."
+  targetHost = "25519.ai"
+  kex = "mlkem768x25519-sha256"
+  hostFingerprint = "SHA256:niVFnEro/QYRCM8SbdJSuZJ48G11hCmwJPodt5eks/0"
+  hostKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOQe8CYOm+0DqnMH4c2b2p+b+v0uVkvcP48N/rJS43OB"
+  totalChapters = 8
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+    [markup.goldmark.extensions]
+      typographer = false
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['$$', '$$'], ['\[', '\]']]
+          inline = [['$', '$'], ['\(', '\)']]
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false
+    lineNos = false
+    tabWidth = 4
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML"]
+  page = ["HTML"]

@@ -6,7 +6,7 @@ Source repository for **[25519.info](https://25519.info/)** — unofficial illus
 
 - **Eight Seals Index** (`/`) — tracks all 8 chapters with `25519.ai`-matched Roman numeral SVG badges (`I`–`VIII`) and an interactive 4-ring orbital sigil.
 - **Getting Started Field Guide** (`/guide/`) — SSH Ed25519 setup, `player_id` derivation, Python toolkit, `STEP <payload> <mac>` ratchet, and survival rules.
-- **Chapters 01–03 Illustrated Guides** (`/chapters/01/`, `/chapters/02/`, `/chapters/03/`) — plain-English walkthroughs, KaTeX math, syntax-highlighted Python snippets, chapter-numbered orbital sigils, and click-to-zoom diagrams.
+- **Chapters 01–04 Illustrated Guides** (`/chapters/01/`, `/chapters/02/`, `/chapters/03/`, `/chapters/04/`) — plain-English walkthroughs, KaTeX math, syntax-highlighted Python snippets, chapter-numbered orbital sigils, and click-to-zoom diagrams.
 
 ---
 
@@ -30,7 +30,7 @@ hugo --gc --minify --panicOnWarning
 
 ## Contributing
 
-Contributions are welcome — typos, clearer explanations, diagrams, or full guides for Chapters 04–08! See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full workflow and guidelines.
+Contributions are welcome — typos, clearer explanations, diagrams, or full guides for Chapters 05–08! See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full workflow and guidelines.
 
 ---
 

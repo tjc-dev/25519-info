@@ -57,10 +57,15 @@
   badgeClass: "iv"
   title: "Bob"
   door: "ssh -tt bob@25519.ai"
-  status: "in_progress"
-  acts: "Layer-0 · Strata I–IV · Topdoor"
+  status: "solved"
+  acts: "Layer-0 · Penrose · Torus · Relay · Core · Topdoor · 160D Arena"
   topics:
-    - "Field notes pending completion"
+    - "4×16-QAM + Layer-0 knock"
+    - "RISC-V Keccak sponge VM"
+    - "Class-group short relation"
+    - "8-probe ML-KEM-768 oracle"
+    - "96D phason lattice + VDF"
+    - "Hybrid PQ age (mlkem768x25519)"
 
 - number: 5
   slug: "05"

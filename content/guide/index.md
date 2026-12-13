@@ -18,7 +18,7 @@ math: true
 | **I** | `ssh 25519.ai` | Ed25519 nonce reuse, Winternitz chains, visual XOR, Merkle bisection, Schnorr forgery, Shamir curve | [Open →](/chapters/01/) |
 | **II** | `ssh -tt shamir@25519.ai` | HMAC ratchet, tampered ledger, Hadamard oracle, HKDF + AES-GCM, lying custodian, canonicalization | [Open →](/chapters/02/) |
 | **III** | `ssh -tt alice@25519.ai` | 18-round SHA-256 collision, reversible Toffoli circuit, Fermat VDF + commit packing, binary-field folding, 40D CVP + 140D Arena | [Open →](/chapters/03/) |
-| **IV** | `ssh -tt bob@25519.ai` | Layer-0 knock, Strata I–IV, Topdoor | *In progress* |
+| **IV** | `ssh -tt bob@25519.ai` | 4×16-QAM knock, RISC-V Keccak VM, class-group relation, ML-KEM-768 oracle, 96D phason lattice, hybrid PQ `age` + 160D Arena | [Open →](/chapters/04/) |
 | **V–VIII** | *Sealed* | Future chapters — will be added here as each seal breaks | *Sealed* |
 
 ---
@@ -63,7 +63,7 @@ Save this 64-character hex string in a local notes file; you'll reuse it in Chap
 
 ## 3. Local Toolkit Setup
 
-Everything in Chapters 01–03 can be solved comfortably from a standard laptop using Python 3.9+ and a few small packages:
+Everything in Chapters 01–04 can be solved comfortably from a standard laptop using Python 3.9+ and a few small tools:
 
 ```bash
 python3 -m venv ~/.venvs/zailgo
@@ -71,11 +71,12 @@ source ~/.venvs/zailgo/bin/activate
 pip install cryptography numpy
 ```
 
-- **`cryptography`** — RFC 8032 Ed25519 signature verification, HKDF-SHA256, and AES-256-GCM (Chapters 01–03).
-- **`numpy`** — Linear least-squares for the Chapter 02 Hadamard oracle and floating-point Babai rounding in the Chapter 03 40D Finale.
-- **Optional speedups for Chapter 03:**
-  - `gmpy2` (or a small C program linked with `libgmp`) speeds up the 2,500,000-squaring 2048-bit Wesolowski VDF from ~50 seconds in pure Python to ~2 seconds.
-  - `fpylll` / `g6k` are only needed if you want to compete in the optional 140D Launch Arena.
+- **`cryptography`** — RFC 8032 Ed25519 signature verification, HKDF-SHA256, and AES-256-GCM (Chapters 01–04).
+- **`numpy`** — Linear least-squares for the Chapter 02 Hadamard oracle and floating-point Babai rounding in Chapter 03–04 lattice stages.
+- **Recommended for Chapters 03–04:**
+  - **`gmpy2` or C + `libgmp`** (`brew install gmp`) — speeds up 2048-bit Wesolowski VDF squarings (`T = 2,500,000` in Ch03; `T = 45,000,000` in Ch04 Strata I–IV) from ~15 minutes to ~35 seconds.
+  - **`fplll` / `fpylll`** (`brew install fplll`) — BKZ lattice reduction for Chapter 04 Strata II & IV (and optional 140D / 160D Launch Arenas).
+  - **`age` v1.3+** (`brew install age`) — hybrid post-quantum `age-keygen -pq` (`mlkem768x25519`) for the Chapter 04 Topdoor finale.
 
 ---
 

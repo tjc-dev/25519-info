@@ -7,7 +7,7 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
   siteHandle = "edward-04"
-  subtitle = "Eight held the seal. Three doors are open. Field guides for the ZAILGO cryptography challenge at 25519.ai."
+  subtitle = "Eight held the seal. Four doors are open. Field guides for the ZAILGO cryptography challenge at 25519.ai."
   targetHost = "25519.ai"
   kex = "mlkem768x25519-sha256"
   hostFingerprint = "SHA256:niVFnEro/QYRCM8SbdJSuZJ48G11hCmwJPodt5eks/0"

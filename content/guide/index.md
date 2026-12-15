@@ -19,7 +19,8 @@ math: true
 | **II** | `ssh -tt shamir@25519.ai` | HMAC ratchet, tampered ledger, Hadamard oracle, HKDF + AES-GCM, lying custodian, canonicalization | [Open →](/chapters/02/) |
 | **III** | `ssh -tt alice@25519.ai` | 18-round SHA-256 collision, reversible Toffoli circuit, Fermat VDF + commit packing, binary-field folding, 40D CVP + 140D Arena | [Open →](/chapters/03/) |
 | **IV** | `ssh -tt bob@25519.ai` | 4×16-QAM knock, RISC-V Keccak VM, class-group relation, ML-KEM-768 oracle, 96D phason lattice, hybrid PQ `age` + 160D Arena | [Open →](/chapters/04/) |
-| **V–VIII** | *Sealed* | Future chapters — will be added here as each seal breaks | *Sealed* |
+| **V** | `ssh -tt rivest@25519.ai` | 4×16-QAM knock, Hayes AT modem & BBS triage, kinetic VT520 snow scope, stereo `L−R` cancellation, RV64IM QMF + depth-6 WPM | [Open →](/chapters/05/) |
+| **VI–VIII** | *Sealed* | Future chapters — will be added here as each seal breaks | *Sealed* |
 
 ---
 
@@ -63,7 +64,7 @@ Save this 64-character hex string in a local notes file; you'll reuse it in Chap
 
 ## 3. Local Toolkit Setup
 
-Everything in Chapters 01–04 can be solved comfortably from a standard laptop using Python 3.9+ and a few small tools:
+Everything in Chapters 01–05 can be solved comfortably from a standard laptop using Python 3.9+ and a few small tools:
 
 ```bash
 python3 -m venv ~/.venvs/zailgo
@@ -73,10 +74,11 @@ pip install cryptography numpy
 
 - **`cryptography`** — RFC 8032 Ed25519 signature verification, HKDF-SHA256, and AES-256-GCM (Chapters 01–04).
 - **`numpy`** — Linear least-squares for the Chapter 02 Hadamard oracle and floating-point Babai rounding in Chapter 03–04 lattice stages.
-- **Recommended for Chapters 03–04:**
+- **Recommended for Chapters 03–05:**
   - **`gmpy2` or C + `libgmp`** (`brew install gmp`) — speeds up 2048-bit Wesolowski VDF squarings (`T = 2,500,000` in Ch03; `T = 45,000,000` in Ch04 Strata I–IV) from ~15 minutes to ~35 seconds.
   - **`fplll` / `fpylll`** (`brew install fplll`) — BKZ lattice reduction for Chapter 04 Strata II & IV (and optional 140D / 160D Launch Arenas).
   - **`age` v1.3+** (`brew install age`) — hybrid post-quantum `age-keygen -pq` (`mlkem768x25519`) for the Chapter 04 Topdoor finale.
+  - **`ffmpeg` & a C compiler (`clang`/`gcc`) or `qemu-riscv64`** — audio/QAM extraction and fast `RV64IM` emulation for Chapters 04–05.
 
 ---
 
@@ -88,7 +90,7 @@ Inside the server (`edwardd`), puzzles are exposed as Unix domain sockets under 
   ```bash
   ssh -i ~/.ssh/id_ed25519 25519.ai 'nc -U /run/edward/intake.sock "STATUS"'
   ```
-- **Chapter 02 onward (`shamir@`, `alice@`, `bob@`):** Requires a **live interactive PTY** (`ssh -tt`). Commands sent outside a live terminal are rejected, and every socket uses the chained **`STEP <payload> <mac>`** ratchet:
+- **Chapter 02 onward (`shamir@`, `alice@`, `bob@`, `rivest@`):** Requires a **live interactive PTY** (`ssh -tt`). Commands sent outside a live terminal are rejected; Chapters 02–04 use the chained **`STEP <payload> <mac>`** ratchet, while Chapter 05 exposes a simulated `14400 bps` Hayes AT modem relay at `/run/edward/ch05/modem.sock`.
 
 ```python
 import hashlib, hmac

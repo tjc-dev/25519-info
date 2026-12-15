@@ -11,12 +11,12 @@
   --smoke: #5e5c57;
   --soot: #1c1c1a;
 
-  /* Chapter badge phosphor accents (Ch1-Ch4 exact from 25519.ai; Ch5-Ch8 harmonized) */
+  /* Chapter badge phosphor accents (Ch1-Ch5 exact from 25519.ai; Ch6-Ch8 harmonized) */
   --ch1-badge: #dcdad2;
   --ch2-badge: #7cc4b5;
   --ch3-badge: #d9a45b;
   --ch4-badge: #c97b84;
-  --ch5-badge: #9b8ec4;
+  --ch5-badge: #7da6d8;
   --ch6-badge: #8fa57a;
   --ch7-badge: #c9744e;
   --ch8-badge: #7ea3c4;
@@ -36,7 +36,7 @@
 [data-chapter="2"] { --accent: var(--ch2-badge); --accent-glow: rgba(124, 196, 181, .48); }
 [data-chapter="3"] { --accent: var(--ch3-badge); --accent-glow: rgba(217, 164, 91, .48); }
 [data-chapter="4"] { --accent: var(--ch4-badge); --accent-glow: rgba(201, 123, 132, .48); }
-[data-chapter="5"] { --accent: var(--ch5-badge); --accent-glow: rgba(155, 142, 196, .45); }
+[data-chapter="5"] { --accent: var(--ch5-badge); --accent-glow: rgba(125, 166, 216, .48); }
 [data-chapter="6"] { --accent: var(--ch6-badge); --accent-glow: rgba(143, 165, 122, .45); }
 [data-chapter="7"] { --accent: var(--ch7-badge); --accent-glow: rgba(201, 116, 78, .45); }
 [data-chapter="8"] { --accent: var(--ch8-badge); --accent-glow: rgba(126, 163, 196, .45); }
@@ -122,8 +122,8 @@ a:focus-visible {
 
 .sigil {
   position: relative;
-  width: 116px;
-  height: 116px;
+  width: 140px;
+  height: 140px;
   margin: 0 0 clamp(48px, 9vh, 88px);
   touch-action: none;
   user-select: none;
@@ -210,6 +210,26 @@ a:focus-visible {
   box-shadow: 23.8px 112px 0 var(--bone),
     0 0 10px rgba(220, 218, 210, .45),
     23.8px 112px 10px rgba(220, 218, 210, .45);
+}
+.sigil span:nth-child(5) {
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+}
+.sigil span:nth-child(5)::after {
+  top: 80.9px;
+  left: -1.2px;
+  box-shadow: 21.4px -65.9px 0 var(--bone),
+    89.1px -80.3px 0 var(--bone),
+    135.4px -28.8px 0 var(--bone),
+    114px 37.1px 0 var(--bone),
+    46.3px 51.5px 0 var(--bone),
+    0 0 10px rgba(220, 218, 210, .45),
+    21.4px -65.9px 10px rgba(220, 218, 210, .45),
+    89.1px -80.3px 10px rgba(220, 218, 210, .45),
+    135.4px -28.8px 10px rgba(220, 218, 210, .45),
+    114px 37.1px 10px rgba(220, 218, 210, .45),
+    46.3px 51.5px 10px rgba(220, 218, 210, .45);
 }
 
 /* Compact single-ring sigil for subpages (matches /hints and /arenas) */

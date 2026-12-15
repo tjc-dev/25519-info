@@ -93,7 +93,7 @@
   };
 
   /* -----------------------------------------------------------------------
-     2. Interactive 4-ring orbital sigil on the homepage
+     2. Interactive 5-ring orbital sigil on the homepage
         Slow celestial drift + pointer drag to rotate individual rings.
      ----------------------------------------------------------------------- */
   const initSigil = () => {
@@ -103,7 +103,7 @@
     if (!rings.length) return;
 
     const angles = rings.map(() => 0);
-    const speeds = [0.0045, -0.0032, 0.0021, -0.0014];
+    const speeds = [0.0045, -0.0032, 0.0021, -0.0014, 0.0010];
     const radii = rings.map((r) => r.offsetWidth / 2);
 
     let activeRing = -1;

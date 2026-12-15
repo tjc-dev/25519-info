@@ -71,11 +71,17 @@
   slug: "05"
   roman: "V"
   badgeClass: "v"
-  title: "Sealed"
-  door: "—"
-  status: "sealed"
-  acts: "Unopened"
-  topics: []
+  title: "Rivest"
+  door: "ssh -tt rivest@25519.ai"
+  status: "solved"
+  acts: "Teaser QAM · Signed Board 00 · VT520 Scope · Stereo Tape · SB-12 WPM"
+  topics:
+    - "4×16-QAM teaser + DTMF"
+    - "Ed25519 trust triage (Board 00)"
+    - "Kinetic VT520 snow scope"
+    - "Stereo L−R phase cancellation"
+    - "RV64IM soft-float 8-tap QMF"
+    - "Depth-6 WPM tree pruning"
 
 - number: 6
   slug: "06"

@@ -1,7 +1,7 @@
 {{- /*
   Chapter sigil: renders N concentric orbital rings matching 25519.ai's geometry.
-  Rings 1-4 use 25519.ai's exact dot counts (1, 4, 8, 2) and phase angles (43, 340, 157, 348).
-  Rings 5-8 extend the same pattern cleanly for future chapters.
+  Rings 1-5 use 25519.ai's exact dot counts (1, 4, 8, 2, 6) and phase angles (43, 340, 157, 348, 258).
+  Rings 6-8 extend the same pattern cleanly for future chapters.
 */ -}}
 {{- $n := . | default 1 -}}
 {{- $ringSpecs := slice
@@ -9,7 +9,7 @@
   (dict "r" 34 "dots" 4 "phase" 340 "color" "var(--ch2-badge)")
   (dict "r" 46 "dots" 8 "phase" 157 "color" "var(--ch3-badge)")
   (dict "r" 58 "dots" 2 "phase" 348 "color" "var(--ch4-badge)")
-  (dict "r" 70 "dots" 3 "phase" 25  "color" "var(--ch5-badge)")
+  (dict "r" 70 "dots" 6 "phase" 258 "color" "var(--ch5-badge)")
   (dict "r" 82 "dots" 6 "phase" 110 "color" "var(--ch6-badge)")
   (dict "r" 94 "dots" 5 "phase" 205 "color" "var(--ch7-badge)")
   (dict "r" 106 "dots" 4 "phase" 75 "color" "var(--ch8-badge)")

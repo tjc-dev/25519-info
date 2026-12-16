@@ -1,0 +1,11 @@
+{
+  // Static-assets-only Worker. Cloudflare's build step runs `hugo --gc --minify`
+  // first; this file tells `wrangler deploy` to upload the result as-is.
+  // Without it, Wrangler auto-configures and tries to run `npx hugo`, which fails.
+  "name": "25519-info",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
